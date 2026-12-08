@@ -9,82 +9,39 @@ import android.view.accessibility.AccessibilityEvent
 
 class AutoClickService : AccessibilityService() {
     data class Point(val x: Float, val y: Float)
-
     private val handler = Handler(Looper.getMainLooper())
     private var points: List<Point> = emptyList()
     private var intervalMs = 100L
-    private var maxRounds = 0
-    private var rounds = 0
-    private var pointIndex = 0
     private var running = false
+    private var pointIndex = 0
 
-    override fun onServiceConnected() {
-        super.onServiceConnected()
-        instance = this
-    }
-
-    override fun onAccessibilityEvent(event: AccessibilityEvent?) { }
+    override fun onServiceConnected() { super.onServiceConnected(); instance = this }
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
     override fun onInterrupt() { stopClicks() }
 
-    fun startClicks(newPoints: List<Point>, interval: Long, repeats: Int) {
-        if (newPoints.isEmpty()) return
-        stopClicks()
-        points = newPoints
-        intervalMs = interval.coerceAtLeast(100L)
-        maxRounds = repeats
-        rounds = 0
-        pointIndex = 0
-        running = true
-        performNextTap()
+    fun startClicks(targets: List<Point>, interval: Long = 100L) {
+        if (targets.isEmpty()) return
+        stopClicks(); points = targets.toList(); intervalMs = interval.coerceAtLeast(100L)
+        pointIndex = 0; running = true; tapNext()
     }
+    fun stopClicks() { running = false; handler.removeCallbacksAndMessages(null) }
 
-    fun stopClicks() {
-        running = false
-        handler.removeCallbacksAndMessages(null)
-    }
-
-    private fun performNextTap() {
+    private fun tapNext() {
         if (!running || points.isEmpty()) return
         val p = points[pointIndex]
         val path = Path().apply { moveTo(p.x, p.y) }
-        val gesture = GestureDescription.Builder()
-            .addStroke(GestureDescription.StrokeDescription(path, 0, 60))
-            .build()
-
+        val gesture = GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path, 0, 60)).build()
         val accepted = dispatchGesture(gesture, object : GestureResultCallback() {
-            override fun onCompleted(gestureDescription: GestureDescription?) {
-                advance()
-            }
-            override fun onCancelled(gestureDescription: GestureDescription?) {
-                advance()
-            }
+            override fun onCompleted(gestureDescription: GestureDescription?) { advance() }
+            override fun onCancelled(gestureDescription: GestureDescription?) { advance() }
         }, null)
-
         if (!accepted) handler.postDelayed({ advance() }, intervalMs)
     }
-
     private fun advance() {
         if (!running) return
-        pointIndex++
-        if (pointIndex >= points.size) {
-            pointIndex = 0
-            rounds++
-            if (maxRounds > 0 && rounds >= maxRounds) {
-                stopClicks()
-                return
-            }
-        }
-        handler.postDelayed({ performNextTap() }, intervalMs)
+        pointIndex = (pointIndex + 1) % points.size
+        handler.postDelayed({ tapNext() }, intervalMs)
     }
-
-    override fun onDestroy() {
-        stopClicks()
-        if (instance === this) instance = null
-        super.onDestroy()
-    }
-
-    companion object {
-        @Volatile var instance: AutoClickService? = null
-            private set
-    }
+    override fun onDestroy() { stopClicks(); if (instance === this) instance = null; super.onDestroy() }
+    companion object { @Volatile var instance: AutoClickService? = null; private set }
 }
