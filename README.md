@@ -1,25 +1,18 @@
-# Z.A Auto Clicker
+# Z.A Auto Clicker v2.0
 
-Starter Android project for a universal tap utility.
+Fitur: bubble mengambang yang bisa dipindah, panel kontrol mengambang, pilih lokasi tap langsung di layar, tambah beberapa titik, Mulai, Stop, dan hapus semua titik.
 
-## Build from a phone with GitHub Actions
-1. Create a new GitHub repository.
-2. Upload the contents of this ZIP (not the enclosing folder) to the repository.
-3. Open the **Actions** tab and enable Actions if GitHub asks.
-4. Run **Build Z.A Auto Clicker APK** using **Run workflow** (or push to `main`).
-5. Open the completed workflow run, then download the `ZA-Auto-Clicker-debug` artifact.
-6. Extract the artifact ZIP and install `app-debug.apk`.
+## Build via GitHub Actions
+Unggah isi folder proyek ini ke repository GitHub. Buka Actions, pilih Build Z.A Auto Clicker APK, lalu Run workflow. Unduh artifact `ZA-Auto-Clicker-v2-debug`.
 
-## First use
-1. Open Z.A Auto Clicker.
-2. Tap **Aktifkan Accessibility Service**.
-3. Find Z.A Auto Clicker in Android Accessibility settings and enable it.
-4. Return to the app and enter screen coordinates as `X,Y`. Multiple points: `X1,Y1;X2,Y2`.
-5. Set interval and rounds, then tap **Mulai Auto Click**.
+## Penggunaan
+1. Buka aplikasi dan aktifkan Accessibility Service.
+2. Izinkan tampil di atas aplikasi lain.
+3. Tampilkan jendela mengambang.
+4. Ketuk bubble Z.A untuk membuka panel.
+5. Pilih/Tambah Titik, lalu ketuk lokasi layar yang ingin dijadikan target.
+6. Ulangi untuk titik lain, lalu tekan MULAI atau STOP.
 
-## Important limitations
-- This is a starter build project, not a prebuilt APK. No APK has been built or tested on a physical device here.
-- The tap interval is clamped to at least 100 ms.
-- Coordinates are absolute screen pixels; screen resolution and orientation affect them.
-- Android may restrict accessibility gestures or background operation in some apps.
-- Use only where automation is allowed. Do not use it to bypass app protections, spam other users, or violate game rules.
+Pemilih titik menutupi layar sementara saat koordinat dipilih, sehingga ketukan pemilihan tidak diteruskan ke aplikasi di bawahnya. Ketukan otomatis hanya dikirim setelah tombol MULAI ditekan. Interval awal 100 ms.
+
+Ini adalah source project, belum dikompilasi atau diuji pada perangkat fisik. Gunakan otomatisasi hanya pada aplikasi yang mengizinkannya; beberapa game melarang auto-clicker.
