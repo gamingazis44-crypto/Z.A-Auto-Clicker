@@ -1,25 +1,30 @@
-# Z.A Auto Clicker v2.1
+# Z.A Auto Clicker v2.2
 
-Changes:
-- Every chosen tap point gets a visible numbered blue crosshair marker.
-- Markers remain visible after returning to the floating panel.
-- "HAPUS SEMUA TITIK" clears both the point list and all crosshairs.
-- "SEMBUNYIKAN PANEL" hides only the control panel; the Z.A bubble remains.
-- "KELUAR / TUTUP MELAYANG" stops clicking and stops the overlay service, removing the panel, bubble, picker, and markers. Launch the main app again to show the floating controls.
+## Update v2.2
+- Menu panel berwarna dengan aksen biru, ungu, dan hijau.
+- Kecepatan klik dapat dipilih dari panel: 50, 100, 250, 500, atau 1000 ms.
+- Setiap titik ditampilkan sebagai crosshair bernomor.
+- Tombol `PINDAH` pada daftar titik memungkinkan satu titik dipindahkan ke lokasi baru tanpa menghapus titik lainnya.
+- Tombol `×` menghapus satu titik saja.
+- Tombol hapus semua tetap tersedia.
+- Tampilan utama aplikasi disederhanakan dan diberi logo Z.A baru.
+- Versi aplikasi dinaikkan menjadi 2.2.
 
-Build:
-1. Replace the repository contents with the files in this ZIP (including hidden `.github` folder).
-2. Commit the changes.
-3. Run GitHub Actions workflow `Build Z.A Auto Clicker APK`.
-4. Download artifact `ZA-Auto-Clicker-v2-debug`.
+## Build APK dengan GitHub Actions
+1. Ekstrak ZIP ini.
+2. Unggah seluruh isi folder proyek ke repositori GitHub (termasuk folder tersembunyi `.github/workflows`).
+3. Commit perubahan ke branch `main`.
+4. Buka tab **Actions** lalu jalankan workflow **Build Z.A Auto Clicker APK**.
+5. Jika build berhasil, unduh artifact `ZA-Auto-Clicker-v2-debug`.
+6. Ekstrak artifact dan instal `app-debug.apk` di Android.
 
-Use:
-1. Enable the Accessibility service and "Display over other apps" permission.
-2. Start the floating window from the app.
-3. Tap the Z.A bubble to open the panel.
-4. Tap "PILIH / TAMBAH TITIK", then tap the desired screen location.
-5. A numbered crosshair shows the saved point.
-6. Press MULAI or STOP. Clear points with HAPUS SEMUA TITIK.
-7. Choose KELUAR / TUTUP MELAYANG to remove the floating controls completely.
+## Cara memakai
+1. Aktifkan layanan Z.A Auto Clicker di pengaturan Aksesibilitas.
+2. Izinkan aplikasi tampil di atas aplikasi lain.
+3. Jalankan jendela mengambang dan ketuk gelembung `Z.A`.
+4. Pilih **TAMBAH TITIK**, lalu ketuk lokasi yang ingin dipilih.
+5. Untuk memindahkan titik, buka daftar titik dan tekan **PINDAH** pada titik yang diinginkan, lalu ketuk lokasi barunya.
+6. Atur **KECEPATAN KLIK** dengan mengetuk tombol interval di panel.
+7. Tekan **MULAI** atau **STOP** sesuai kebutuhan.
 
-This is source code, not a prebuilt APK. It has not been compiled or tested on a physical Redmi 10C. Use automation only where permitted.
+Catatan: ZIP ini berisi source code, bukan APK yang sudah jadi. Proyek ini belum dikompilasi atau diuji pada perangkat fisik Redmi 10C. Gunakan fitur otomatisasi hanya pada aplikasi dan aktivitas yang mengizinkannya.
